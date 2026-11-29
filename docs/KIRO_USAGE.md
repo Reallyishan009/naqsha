@@ -68,7 +68,7 @@ Eight files in `.kiro/steering/` (counted 2026-11-29). Five are always loaded (`
 `.kiro/steering/prerelease-check.md` has front matter `inclusion: manual`. Source: https://kiro.dev/docs/steering/, which says manual steering files are included with `#steering-file-name` in chat and also appear as slash commands (type `/`). It was added in task 7.3 (`7e8de62`). It tells the agent to run four items in order and report PASS or FAIL with the real output of each, never to weaken a check, and never to push, tag or publish:
 
 1. `npm run check:all` (tests, typecheck, build, bundle size, `.kiro` not git-ignored, `LICENSE`, no secrets in tracked files, no "coming" text in the README).
-2. `npm run check:browser` (headless Chrome). The steering file says 13 steps and that step 13 is "works with the network off". **That text is out of date:** the script now has 27 steps; step 26 is "works with the network off" and step 27 is "no Content-Security-Policy violation in the whole run" (run 2026-11-29: 27 passed, 0 failed). The steering file was not edited.
+2. `npm run check:browser` (headless Chrome). The steering file now says 27 steps, with step 26 "works with the network off" and step 27 "no Content-Security-Policy violation in the whole run". It was updated on 2026-11-29; before that it said 13 steps and that step 13 was the network-off step, which was out of date. Run 2026-11-29: 27 passed, 0 failed.
 3. A clean clone in a temporary directory: `npm ci`, `npm run build`, `npm run test:run`.
 4. The newest `docs/BUILD_LOG.md` date against the latest commit dates.
 
