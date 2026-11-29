@@ -18,14 +18,14 @@ Covers: tests, typecheck, build, bundle size, `.kiro` not git-ignored, `LICENSE`
 
 ## 2. `npm run check:browser`
 
-Needs Google Chrome (set `CHROME_PATH` if it is not found) and a built `dist/`. It drives a real headless Chrome through 13 steps. Step 13 is "works with the network off":
+Needs Google Chrome (set `CHROME_PATH` if it is not found) and a built `dist/`. It drives a real headless Chrome through 27 steps (counted from `scripts/check_browser.ts`, 2026-11-29; the count grows when steps are added, so take it from the script's own summary line). Step 26 is "works with the network off", and step 27 checks that the whole run had no Content-Security-Policy violation:
 
 The step first loads the site online with a plain navigation and waits until the service worker controls the page. Then it takes the network away for real: `Network.emulateNetworkConditions` with `offline: true` (Chrome's HTTP cache left enabled, because disabling it makes requests bypass the service worker) **and** the `vite preview` server is stopped, since Chrome's network emulation does not reach the worker's own requests. It then shows that the worker's cache is what answers: a response put only in that cache, at an address the server never served, comes back through `fetch`.
 
 - A. the page is **not** reloaded: the network is confirmed off (a request for an uncached address fails while the card profile still reads), a Try it sample plays to its last pick, language switching works, the **first** Scan open works (the lazy chunk comes from the cache) and a 1-bit BMP export works.
 - B. the page is reloaded with no network at all: the app must be on screen, and then the same checks run again on the reloaded page, including Weave rendering.
 
-Report every step line and the summary, and for step 13 the A and B results separately, with the note of every sub-check. If the reload in B fails, the later B checks are reported NOT RUN, never PASS. A failure here is a real finding about R13 and R24: report it with the evidence in the output and do not weaken the step.
+Report every step line and the summary, and for the network-off step (26) the A and B results separately, with the note of every sub-check. If the reload in B fails, the later B checks are reported NOT RUN, never PASS. A failure here is a real finding about R13 and R24: report it with the evidence in the output and do not weaken the step.
 
 ## 3. Clean clone
 
