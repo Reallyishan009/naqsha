@@ -2,6 +2,8 @@
 
 This file is written only from what is in the repository: `.kiro/`, `docs/BUILD_LOG.md`, `git log` and `tests/`. Where the repository has no evidence, it says "no evidence in the repository". Commit hashes are short hashes from `git log`.
 
+**Last checked against the repository on 2026-11-29** (HEAD `ea31b9c`, 235 commits). The numbers in the "Checks run for this file" section at the end were produced by real runs on that date. The working tree has one uncommitted change, `docs/hindi-review-sheet.csv`.
+
 ## 8. Authorship (stated first so it is not missed)
 
 Planning and prompt drafting were done with Claude (BUILD_LOG, entry 2026-11-13 to 2026-11-14: "Claude, for brainstorming, web research, and planning. No Kiro credits used"). Kiro wrote the specs and the code. BUILD_LOG records "No files edited by hand" in every entry from 2026-11-18 on. The author's part was review, approval and decisions (for example approving or rejecting a requirement change).
@@ -10,7 +12,13 @@ The planning files named in that entry (`PLAN.md`, `KIRO_PROMPTS.md`, `RESEARCH.
 
 ## 1. Specs
 
-Seven specs exist in `.kiro/specs/` (the first four are in the table; `cards-as-code`, `version-history`, `repair-suggestions` and `loom-mcp` are described in BUILD_LOG). Each has `requirements.md`, `design.md` and `tasks.md`. Each also has a `tasks.meta.json` (execution records written by Kiro; only the `app` one is tracked in git, the other three are untracked).
+There are 19 folders in `.kiro/specs/` (counted 2026-11-29). They are of three kinds:
+
+- **Nine full specs** with `requirements.md`, `design.md` and `tasks.md`: `card-codec-and-reader`, `simulator`, `exporter`, `app`, `cards-as-code`, `design-and-ux-pass`, `loom-mcp`, `version-history` and `repair-suggestions`.
+- **Three work lists** with `brief.md` and `tasks.md` and no requirements or design: `second-pass-run1`, `second-pass-run2` and `judges-kit`.
+- **Seven small task lists** with `tasks.md` only (some with `measurements.md`): `bmp-fix`, `home-button`, `home-screen`, `lang-and-scroll`, `scan-layout`, `three-fixes` and `weave-scroll`.
+
+Sixteen folders have a `tasks.meta.json` (execution records written by Kiro), and all sixteen are tracked in git. `loom-mcp`, `repair-suggestions` and `version-history` have none. `card-codec-and-reader`, `simulator`, `exporter` and `app` are described in this section, `cards-as-code` in section 10, `design-and-ux-pass` in section 9, `second-pass-run1`, `second-pass-run2` and `judges-kit` in sections 11 to 13, and `version-history`, `repair-suggestions` and `loom-mcp` below and in section 4. The seven small task lists are in section 14.
 
 | Spec | Requirements | Design properties | Extra files |
 |---|---|---|---|
@@ -18,8 +26,13 @@ Seven specs exist in `.kiro/specs/` (the first four are in the table; `cards-as-
 | `simulator` | 14 | 26 | `measurements.md` |
 | `exporter` | 12 | 19 | none |
 | `app` | 24 | 43 | `.config.kiro` (workflow type `requirements-first`, spec type `feature`) |
+| `cards-as-code` | 12 | 10 | none |
+| `design-and-ux-pass` | 25 | 0 (no new property tests by the user's rule) | `measurements.md` |
+| `loom-mcp` | 9 | 0 (no Correctness Properties headings) | none |
+| `version-history` | 8 | 1 | none |
+| `repair-suggestions` | 8 | 2 | none |
 
-Counts come from counting `### Requirement` and `### Property` headings today. BUILD_LOG reports earlier counts (83 and 24 properties for the first two) because the specs grew; the growth is recorded below (R2.10, R2.11 and others). The `app` spec was at 23 requirements and 39 properties until task 8.1 added Requirement 24 (the service worker, 24.1 to 24.8), amended R13.1 and R16.10, and added Properties 40 to 43; that was the only spec change in Phase 8, and the user authorised it.
+Counts come from counting `### Requirement` and `### Property` headings (re-counted 2026-11-29; the first four rows are unchanged from the earlier count). BUILD_LOG reports earlier counts (83 and 24 properties for the first two) because the specs grew; the growth is recorded below (R2.10, R2.11 and others). The `app` spec was at 23 requirements and 39 properties until task 8.1 added Requirement 24 (the service worker, 24.1 to 24.8), amended R13.1 and R16.10, and added Properties 40 to 43; that was the only spec change in Phase 8, and the user authorised it.
 
 **Example: one requirement traced to a design property, a task and a test.**
 
@@ -38,7 +51,7 @@ A fifth spec, `.kiro/specs/version-history/`, was written in one run with no rev
 A sixth spec, `.kiro/specs/repair-suggestions/`, was written the same way: `requirements.md` (8 requirements, 15 criteria), `design.md` (one page, exactly two correctness properties) and `tasks.md` (12 tasks, four groups, one commit per group), then built without a review stop. The detailing step again ran once per requirement. One thing it changed was reconciled by hand: it wrote "SHALL NOT rank" for conflicting suggestions, which contradicts "ordered best first", so the criterion now says the module returns both and does not merge or drop either. The design's own warning that property 1 might fail (a shorter period agreeing by chance) was tested with 5,000 runs per property and did not occur. See the BUILD_LOG entry "repair-suggestions" for the thresholds, what was not run (no browser, no `check:browser`, no `check:all`) and the entry size.
 ## 2. Steering docs
 
-Seven files in `.kiro/steering/`. Five are always loaded; `card-geometry.md` has front matter `inclusion: fileMatch` with `fileMatchPattern: "src/{codec,reader}/**"`; `prerelease-check.md` has `inclusion: manual` (see "Steering command" below).
+Eight files in `.kiro/steering/` (counted 2026-11-29). Five are always loaded (`product.md`, `tech.md`, `structure.md`, `weaving-glossary.md`, `testing.md`); `card-geometry.md` has front matter `inclusion: fileMatch` with `fileMatchPattern: "src/{codec,reader}/**"`; `prerelease-check.md` and `loom-mcp.md` have `inclusion: manual` (see "Steering command" below).
 
 | File | What it constrains |
 |---|---|
@@ -47,6 +60,7 @@ Seven files in `.kiro/steering/`. Five are always loaded; `card-geometry.md` has
 | `structure.md` | Directory layout, what each `src/` module may import, file naming, and the key exports of each module. Kiro updated it as modules were added (BUILD_LOG: exporter phase 1, simulator phase 4, app phase 2). |
 | `weaving-glossary.md` | Domain terms to use in identifiers and comments (`pick`, `end`, `hook`, `punched hole`, `float`, `zari` and so on). |
 | `card-geometry.md` | One card is one pick; a punched hole lifts the hook; the card layout is a runtime profile and never hard-coded in `src/codec` or `src/reader`. Its layout table is marked ILLUSTRATIVE, UNVERIFIED. |
+| `loom-mcp.md` | Manual. When to use each of the five loom-mcp tools, and the rules for them: stay inside the repository, no network, glossary terms in what is said about results. It says no loom controller has been tested with the exported files. |
 | `testing.md` | Every pure function in four modules needs a fast-check property; properties are named after the requirement they check; fixtures use fixed seeds; and "Never weaken a property silently". |
 
 ### Steering command: `prerelease-check.md`
@@ -54,7 +68,7 @@ Seven files in `.kiro/steering/`. Five are always loaded; `card-geometry.md` has
 `.kiro/steering/prerelease-check.md` has front matter `inclusion: manual`. Source: https://kiro.dev/docs/steering/, which says manual steering files are included with `#steering-file-name` in chat and also appear as slash commands (type `/`). It was added in task 7.3 (`7e8de62`). It tells the agent to run four items in order and report PASS or FAIL with the real output of each, never to weaken a check, and never to push, tag or publish:
 
 1. `npm run check:all` (tests, typecheck, build, bundle size, `.kiro` not git-ignored, `LICENSE`, no secrets in tracked files, no "coming" text in the README).
-2. `npm run check:browser` (headless Chrome, 13 steps, step 13 is "works with the network off").
+2. `npm run check:browser` (headless Chrome). The steering file says 13 steps and that step 13 is "works with the network off". **That text is out of date:** the script now has 27 steps; step 26 is "works with the network off" and step 27 is "no Content-Security-Policy violation in the whole run" (run 2026-11-29: 27 passed, 0 failed). The steering file was not edited.
 3. A clean clone in a temporary directory: `npm ci`, `npm run build`, `npm run test:run`.
 4. The newest `docs/BUILD_LOG.md` date against the latest commit dates.
 
@@ -80,19 +94,19 @@ Two hook files in `.kiro/hooks/`, each with a script in `.kiro/hooks/bin/`. Both
 
 Task 7.2 (`f8a7be8`) changed both commands. Each ran its script, then `node scripts/log_hook.ts "<hook name>" "exit <status>"`, then exited with the script's own status, so the hook result is unchanged. That shape writes no line at all if the runner kills the process, so task 8.4 put the related-tests hook through `.kiro/hooks/bin/run-logged.sh` and task 8.5 did the same for the fixtures hook; **neither hook now uses the old shape**. `scripts/log_hook.ts` appends one line (ISO timestamp, tab, hook name, tab, result) to `logs/hooks.log`. `logs/` is git-ignored (`.gitignore` line 11). `npm run check:hooks` (`scripts/check_hooks.ts`, read-only) prints the last 20 log lines and, per hook, how many times it fired, when last, and how many of those runs timed out.
 
-**Did they fire? One of them, many times. Real output of `npm run check:hooks`, run while writing this file** (the last 3 of the 20 lines it prints, then its summary):
+**Did they fire? One of them, many times. Real output of `npm run check:hooks`, re-run on 2026-11-29** (the last 3 of the 20 lines it prints, then its summary):
 
 ```
-  2026-11-20T04:14:06.293Z	Related tests and typecheck on save	exit 0
-  2026-11-20T04:14:17.978Z	Related tests and typecheck on save	exit 0
-  2026-11-20T04:19:50.376Z	Related tests and typecheck on save	exit 0
+  2026-11-22T10:05:12.729Z	Related tests and typecheck on save	exit 0
+  2026-11-22T10:05:26.305Z	Related tests and typecheck on save	exit 0
+  2026-11-22T12:54:33.713Z	Related tests and typecheck on save	exit 0
 hooks:
   Regenerate fixtures on profile or generator change: never fired (no log line)
-  Related tests and typecheck on save: fired 68 times, last at 2026-11-20T04:19:50.376Z
+  Related tests and typecheck on save: fired 306 times, last at 2026-11-22T12:54:33.713Z
 ```
 
 - `Regenerate fixtures on profile or generator change`: **never fired** (no log line). Nobody has saved `public/profiles/*.json` or `scripts/make_fixtures.ts` in the IDE since the logging was added, as far as the log shows.
-- `Related tests and typecheck on save`: **68 lines now, where this section first recorded 3.** They are `exit 0` and `exit 1` only; no line reports a timeout, and the `exit 1` runs are related tests that really failed during editing. The count grew across tasks 7.3 to 8.4 as files under `src/` and `scripts/` were saved, which is what the hook fires on. **Unverified:** a log line does not say who ran the command, so the log alone cannot prove the IDE wrote them rather than a person running the script by hand. I wrote none by hand, and the suite writes to a temporary file (`NAQSHA_HOOKS_LOG`), never to `logs/hooks.log`.
+- `Related tests and typecheck on save`: **306 lines now** (208 `exit 0` and 98 `exit 1`; this section first recorded 3, and later 68). No line reports a timeout, and the `exit 1` runs are related tests that really failed during editing. `logs/` is git-ignored, so the log itself is not in the repository. The count grew across tasks 7.3 to 8.4 as files under `src/` and `scripts/` were saved, which is what the hook fires on. **Unverified:** a log line does not say who ran the command, so the log alone cannot prove the IDE wrote them rather than a person running the script by hand. I wrote none by hand, and the suite writes to a temporary file (`NAQSHA_HOOKS_LOG`), never to `logs/hooks.log`.
 - **Timeout risk, measured and fixed in tasks 8.4 and 8.5.** When this section was written the related-tests timeout was 10 s, a line was written only if the command reached its end, and neither script had been timed. Task 8.4 timed the related-tests command (20 real runs: 0.55 s minimum for a file with no related test, 35.96 s maximum for a codec file whose related set is 54 of 96 test files), so saves of a codec file were being killed with no line; its timeout is now 120 s with a 110 s wrapper deadline. Task 8.5 timed the fixtures script (7 runs: min 0.42 s, median 0.42 s, max 0.77 s), which fits its 60 s timeout about 78 times over, so that timeout was left alone and only the wrapper was added, with a 50 s deadline. The wrapper writes a `timed out (…)` line from a `trap` on `TERM`/`INT`/`EXIT` or from its own deadline, and still passes the exit status through. The numbers, the Kiro documentation on the unit (seconds) and the real simulated-timeout lines for both hooks are in `docs/BUILD_LOG.md` (tasks 8.4 and 8.5). **Unverified:** how many saves were killed at the old 10 s timeout and left no line, and which signal the runner sends at a timeout (the Kiro docs do not say; the wrapper does not depend on the answer, and only SIGKILL could leave no line).
 - The field in the hook's stdin that holds the saved file path is undocumented, so `related-tests.mjs` falls back to `git status`. Whether the fallback was used in those three runs is not recorded.
 - Task 7.2 listed what is not verified in the IDE: the label of each entry in the Agent Hooks panel and whether it shows a fired indicator. Still unverified.
@@ -151,7 +165,7 @@ This is a tension between R13.1 and R16.10 plus a missing service worker. Nothin
 
 **Closed in task 8.1** by the first of those options: a hand-written service worker with a build-time precache list, the amendments to R13.1 and R16.10, and Requirement 24. Step 13 was rebuilt (it now stops the preview server, so the network is really gone) and passes: 13 of 13 steps, with the offline reload, the first Scan open and a BMP export all served from the cache. The two paragraphs above describe the run of task 7.3 and the repository as it was then.
 
-**What the service worker is, and where it runs.** `public/sw.js`, hand-written plain JavaScript, no new dependency (`dependencies` are still `react` and `react-dom`, which `tests/ui/structure.test.ts` checks). 13 precache entries, generated after the build by `scripts/build_precache.ts` so hashed names are never written by hand; the cache name carries a hash of every precached file (`naqsha-v1-be994549d044` for the build of task 8.5), and `activate` deletes every cache that is not the current one. It is registered only in the built site, never by the dev server. Update path: the app tells the visitor a newer version is ready and reloads once when they ask for it; nothing reloads unasked. Four properties cover it with fakes for `Cache`, `CacheStorage` and `fetch` (seeds 2401 to 2404, 200 runs each). Two faults were found only by real runs and no fake could have found either: `vite preview` sends `Vary: Origin` while the page asks for its chunks with `crossorigin`, so `cache.match` missed everything until the lookup passed `{ignoreVary: true}`; and Chrome's offline emulation does not reach the worker's own requests, so the first "offline" run was answered by the still-running preview server. **Unverified:** the offline evidence is from the local built site under `vite preview` in a real Chrome. The deployed site at https://naqsha-ashen.vercel.app/ is an older Vercel build: its asset hashes differ from the local build and `GET /sw.js`, `/manifest.webmanifest` and `/icons/icon-192.png` all answer 404 there (checked in task 8.5), so offline support and installability are live only after the next deploy. Installing the app on a real phone, and any browser install prompt, were never tried.
+**What the service worker is, and where it runs.** `public/sw.js`, hand-written plain JavaScript, no new dependency (`dependencies` are still `react` and `react-dom`, which `tests/ui/structure.test.ts` checks). 13 precache entries, generated after the build by `scripts/build_precache.ts` so hashed names are never written by hand; the cache name carries a hash of every precached file (`naqsha-v1-be994549d044` for the build of task 8.5), and `activate` deletes every cache that is not the current one. It is registered only in the built site, never by the dev server. Update path: the app tells the visitor a newer version is ready and reloads once when they ask for it; nothing reloads unasked. Four properties cover it with fakes for `Cache`, `CacheStorage` and `fetch` (seeds 2401 to 2404, 200 runs each). Two faults were found only by real runs and no fake could have found either: `vite preview` sends `Vary: Origin` while the page asks for its chunks with `crossorigin`, so `cache.match` missed everything until the lookup passed `{ignoreVary: true}`; and Chrome's offline emulation does not reach the worker's own requests, so the first "offline" run was answered by the still-running preview server. **Unverified:** the offline evidence is from the local built site under `vite preview` in a real Chrome. The deployed site at https://naqsha-ashen.vercel.app/ is an older Vercel build: its asset hashes differ from the local build and `GET /sw.js`, `/manifest.webmanifest` and `/icons/icon-192.png` all answer 404 there (checked in task 8.5), so offline support and installability were live only after the next deploy. **Update 2026-11-29:** the deployed site now serves `/sw.js`, `/manifest.webmanifest` and `/icons/icon-192.png` with HTTP 200, and `npm run check:deployed` passes 4 of 4. Offline use on the deployed site itself was not re-tested for this update. Installing the app on a real phone, and any browser install prompt, were never tried.
 
 ### 5b. Custom agent: `weave-reviewer` (task 7.4, `3f62508`)
 
@@ -191,9 +205,9 @@ All from `docs/BUILD_LOG.md` unless a hash is given.
 - **Shell limitation:** the shell refused heredocs containing "npm run" text, so some files were written in pieces.
 - **task_update tool failures:** no evidence in the repository. The build log does not record any.
 - **Fixtures and real photos.** All reader tests and fixtures are generated images (`scripts/make_fixtures.ts`, seeded). No real photograph of a card has been read. `scripts/photo-trial/` is a dev-only printable card and `scripts/read-photo.html`; no result of a real-photo trial is recorded. The `ambiguous-orientation`, `resolution-too-low` and `card-outside-image` failures were checked only on synthetic images.
-- **Hooks:** the fixtures hook has still never been seen firing; the related-tests hook now has 68 log lines, all `exit 0` or `exit 1`, of unproven origin, and its 10 s timeout was killing every save of a codec file until task 8.4 measured the real cost (section 3). **Context7 used once, with no detail** (section 4).
+- **Hooks:** the fixtures hook has still never been seen firing; the related-tests hook now has 306 log lines, all `exit 0` or `exit 1`, of unproven origin, and its 10 s timeout was killing every save of a codec file until task 8.4 measured the real cost (section 3). **Context7 used once, with no detail** (section 4).
 - **Step 11 flake:** one failure, never reproduced; the cause is a reading, not a proof (section 5a). The one-render counter value it pointed at was fixed in task 8.3.
-- **Offline:** fixed in task 8.1 and passing locally in a real Chrome, **but not deployed**: the live site is an older Vercel build with no `sw.js` (section 5a).
+- **Offline:** fixed in task 8.1 and passing locally in a real Chrome (`check:browser` step 26). When this was written the live site was an older build with no `sw.js`; on 2026-11-29 `/sw.js` answers 200 there (section 5a). Offline on the live site was not re-tested.
 - **Custom agent `weave-reviewer` and the `prerelease-check` command were never run in the IDE** (sections 2 and 5b), so neither has been seen working where it is meant to work. Its checklist, run by hand, produced findings that were all fixed in task 8.2, and the automated version of check A then found nine more (section 5b).
 - **Missing `KIRO_PROMPTS.md`:** prompts 38 and 39 could not be read, so the agent and command follow the user's descriptions.
 - **Dropped or left out:** Hindi voice prompts (R19) and the Night loom theme (R20.5) were dropped by the user; hole pop (R20.1) and thread-drawn progress (R20.3) were left out in the trim. The Night tokens exist but nothing switches to them.
@@ -201,7 +215,7 @@ All from `docs/BUILD_LOG.md` unless a hash is given.
 - **A requirement-ID mismatch:** four existing test titles carry IDs that do not match the criterion of that number (Log, task 3.9). Left unchanged.
 - **README out of date** at the time of the task 3.9 and 4.5 entries; the later commit `1d24fbc` ("Update README status and quick start to match the built app") addresses it. I did not check the current README against the app.
 
-**Unverified, per the log:** real IndexedDB in a browser (tests use a hand-written fake); the live camera on a real phone (fake camera only); printing at 100% scale; a camera photo of a printed card; that the agent and the steering command work in the IDE; any loom controller (no exported BMP has been tried); on-device timings (all numbers are from a laptop, Node v24.5.0, Apple M1); the real card dimensions (the demo profile is illustrative); all 178 Hindi strings (`reviewed: false`); the rise-from-darkness look and reduced-motion behaviour; that the README GIFs play on GitHub.
+**Unverified, per the log:** real IndexedDB in a browser (tests use a hand-written fake); the live camera on a real phone (fake camera only); printing at 100% scale; a camera photo of a printed card; that the agent and the steering command work in the IDE; any loom controller (no exported BMP has been tried); on-device timings (all numbers are from a laptop, Node v24.5.0, Apple M1); the real card dimensions (the demo profile is illustrative); all 540 Hindi strings (`reviewed: false` on every entry of `src/ui/i18n/hi.json`; 0 reviewed); the rise-from-darkness look and reduced-motion behaviour; that the README GIFs play on GitHub.
 
 ## 9. The design and UX pass (spec `design-and-ux-pass`)
 
@@ -275,6 +289,22 @@ Same method as run 1: `.kiro/specs/second-pass-run2/` holds `brief.md` (hard rul
 **Not verified.** Hindi and 320 px on Weave, Keep, Scan and Code, the fade and sweep as motion, real devices and the deployed site (list in `measurements.md`).
 ## 13. The judges' demo kit (work list `judges-kit`)
 Same method as the design runs: `.kiro/specs/judges-kit/` holds `brief.md`, `tasks.md` and `measurements.md`; one sub-agent task per screen, each ending in the gate and one commit. Steering caught one mistake: the card-geometry test failed a literal 192 in a new browser check, and the check was changed to read the profile. The measurements file records the facts that corrected the brief (the loom files are the 200-pick demo pattern, not the Diamond sample; 0 of 8 real photos read). Not verified: the real-card reads on any other reader, a physical loom, Hindi Demo text.
+## 14. The seven small task lists
+
+Sources: each folder's `tasks.md` (and `measurements.md` where it exists) in `.kiro/specs/`, and `docs/BUILD_LOG.md`. Each is a short work list for one fix, not a spec workflow. This section says only what the first lines of each `tasks.md` say.
+
+| Folder | What it is, from its `tasks.md` | Files |
+|---|---|---|
+| `bmp-fix` | Replace the demo loom files with the real export of the 36-pick Diamond sample (192 x 36, 926 B at 1 bit and 7,990 B at 8 bit). Two tasks. | `tasks.md`, `tasks.meta.json` |
+| `home-button` | A way back to the Landing after a sample is chosen. One task. | `tasks.md`, `tasks.meta.json` |
+| `home-screen` | Make the home page its own screen. Credit cap about 40; stop at about 35 and write what is left in `docs/STUCK.md`. | `tasks.md`, `tasks.meta.json`, `measurements.md` |
+| `lang-and-scroll` | Default language and Scan scroll. Two small fixes, credit cap 15. | `tasks.md`, `tasks.meta.json`, `measurements.md` |
+| `scan-layout` | A small layout fix on the Scan screen. Credit target under 15. | `tasks.md`, `tasks.meta.json` |
+| `three-fixes` | Three small fixes, each its own commit. Credit target under 20. | `tasks.md`, `tasks.meta.json`, `measurements.md` |
+| `weave-scroll` | The Weave "Try it" scroll landing. One fix, credit cap 8. | `tasks.md`, `tasks.meta.json` |
+
+The language fix is the one in `docs/STUCK.md`: the request contradicted requirement R12.2 of the `app` spec, Kiro stopped and wrote the decision down, and the requirement and the code were then changed. In git they landed together in one commit, `064a38d` ("app: browser default language and Scan scroll-into-view"), so the order "requirement first, then code" is recorded in `docs/STUCK.md`, not in the commit history. **Unverified:** the credit numbers in these task lists are caps and targets written by the author, not measured spend.
+
 ## Checks run for this file
 
 First written after `npm run test:run` (91 files, 730 tests), `npm run typecheck`, `npm run build` and `npm run check-bundle` (entry chunk 93,203 bytes gzipped, limit 204,800) all passed, with `npm run check:hooks` output in section 3.
@@ -285,3 +315,5 @@ Updated in cards-as-code task 4.4 (2026-11-21), for section 10: `npm run build` 
 
 Updated for section 11 (second design pass, run 1, task 4.5, 2026-11-22), all exit 0: `npm run review-list`, `npm run typecheck`, `npm run test:run` (144 files, 1,947 tests), `npm run build`, `npm run check-bundle` (entry chunk 126,022 bytes gzipped), `npm run check:browser` (19 of 19 steps), `node scripts/contrast_report.ts` (84 pairs), `tests/scripts/precache.test.ts` (15 tests) and `npm run check:all` (9 PASS, 0 FAIL, 1 SKIPPED, 1 INFO). `check:deployed` and `check:hooks` were not run.
 Updated for section 12 (second design pass, run 2, task 5.1, 2026-11-22), all exit 0: `npm run review-list`, `npm run typecheck`, `npm run test:run` (145 files, 2,001 tests), `npm run build`, `npm run check-bundle` (entry chunk 127,876 bytes gzipped), `npm run check:browser` (20 of 20 steps), `node scripts/contrast_report.ts`, and `npm run check:all` (9 PASS, 0 FAIL, 1 SKIPPED, 1 INFO).
+
+Updated 2026-11-29 for the whole file, real runs in the repository at `ea31b9c`: `npx vitest run` (**149 test files, 2,184 tests, all passed**; run twice, once with the default reporter and once with `--reporter=verbose`), `npm run check:browser` (**27 of 27 steps**), `npm run check:all` (9 PASS, 0 FAIL, 1 SKIPPED because the repo has no spec format validator command, 1 INFO about the one uncommitted file), `npm run check-bundle` (entry chunk 131,570 bytes gzipped, limit 204,800; Scan chunk 11,716 bytes; Code view chunk 10,720 bytes; precache 55 entries), `npm run test:loom-mcp` (96 tests, all passed), `npm run check:hooks` (306 lines, section 3) and `npm run check:deployed` (4 of 4, against the live site). The git working tree is not clean: `docs/hindi-review-sheet.csv` has an uncommitted change.
