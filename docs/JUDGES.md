@@ -15,16 +15,20 @@ Open https://naqsha-ashen.vercel.app/ . No login. Every step below needs one cli
 9. **Keep, "Download loom file"**: `diamond-1bit.bmp` and `diamond-8bit.bmp`. Expect: a BMP, 192 pixels wide (one pixel per end) and 36 rows (one per pick), 1 bit and 8 bits per pixel (926 and 7,990 bytes). These two files are the export of the Diamond sample: they are byte-identical to what **Download the file for a loom** on Keep gives for the Diamond sample at 1 bit and at 8 bit.
 10. **Code, "Load the Diamond card as code"**, then **"Add a breakpoint on pick 3"**, then **"Compare with an edited version"**. Expect: one line of bits for each pick, a breakpoint labelled "Breakpoint on pick 3" (the Code view counts picks from 0, so that is the fourth card), and a list of the changed holes between the Diamond and its edited version.
 
-Also: the **EN | हि** switch in the header changes the language. The Hindi text has not been reviewed by a Hindi speaker (`docs/HINDI_REVIEW.md`).
+Also: the **EN | हि** switch in the header changes the language. The Hindi text has not been reviewed by a Hindi speaker: all 540 Hindi strings in `src/ui/i18n/hi.json` have `reviewed: false`, and the list is in `docs/HINDI_REVIEW.md`.
 
 ## What this does not show
 
 - No real loom's own file format was available to us. The BMP is Naqsha's export and is not tested on a physical loom.
 - No real card has been read. The card layout (12 x 16 hooks, two peg holes) is illustrative and not measured from a real card; see step 7.
-- The live camera has not been tried on real devices.
+- The live camera (Scan, "Use the camera") was tried once on a laptop webcam in desktop Chrome. It has not been tried on a phone or tablet, and no card read through it is recorded.
 
 ## Offline
 
 After the first visit the app works with the network off, including the five small demo cards and both loom files. The two noisy cards and the real photos are not cached and show "This image needs a connection" when you are offline.
 
 The demo files are in `public/demo/` (see `public/demo/README.txt` and `public/demo/real-cards/CREDITS.md`).
+
+## Checks run for this file
+
+Real runs in the repository on 2026-11-29 (HEAD `ea31b9c`): `npx vitest run` (149 test files, 2,184 tests, all passed), `npm run check:browser` (27 of 27 steps, including the network-off step and the Content-Security-Policy step), `npm run check:all` (9 PASS, 0 FAIL, 1 SKIPPED, 1 INFO) and `npm run check:deployed` (4 of 4 against https://naqsha-ashen.vercel.app/). The live site serves `/sw.js` and `/manifest.webmanifest` (HTTP 200). Using the app offline on the live site was not re-tested for this file; the offline step passes against a local build.
